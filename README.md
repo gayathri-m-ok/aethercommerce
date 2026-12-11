@@ -62,4 +62,4 @@ An interactive Human-Computer Interaction (HCI) research testbed investigating h
 ---
 
 ## Author
-**Gayathri Mohandas** — Prospective M.S. Researcher in Human-Computer Interaction & Interaction Science
+**Gayathri Mohandas** 
