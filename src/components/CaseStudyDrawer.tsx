@@ -171,7 +171,7 @@ export default function CaseStudyDrawer({
     URL.revokeObjectURL(url);
   };
 
-  // Real-time: fetch when opened, shortly after a new submission, and every 15s while open
+    // Real-time: fetch when opened, shortly after a new submission, and every 15s while open
   useEffect(() => {
     if (!isOpen || !sheetEnabled) return;
     let cancelled = false;
@@ -194,13 +194,19 @@ export default function CaseStudyDrawer({
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsOpen(false); };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [isOpen, setIsOpen]);
 
   return (
     <>
+
       {/* Floating trigger pill */}
       <button
         onClick={() => setIsOpen(true)}
@@ -276,7 +282,7 @@ export default function CaseStudyDrawer({
                 </div>
 
               {/* Content */}
-              <div className="flex-1 overflow-y-auto p-6">
+              <div className="flex-1 overflow-y-auto overscroll-contain p-6">
                 <h3 className="mb-4 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.18em] text-slate-400">{TAB_TITLES[tab]}</h3>
                 {tab === 0 && (
                   <div className="space-y-3">
